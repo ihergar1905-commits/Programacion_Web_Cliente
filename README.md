@@ -135,8 +135,17 @@ Programacion_Web_Cliente/
 │   │   │   │   ├── SectionHeading.jsx
 │   │   │   │   ├── ThemeToggle.jsx
 │   │   │   │   └── styles.js
+│   │   │   ├── CategoryFilter.jsx
+│   │   │   ├── MyRecipesList.jsx
+│   │   │   ├── PantryChecklist.jsx
 │   │   │   ├── RecipeApp.jsx
-│   │   │   └── ... (componentes de la M4 con Tailwind)
+│   │   │   ├── RecipeCard.jsx
+│   │   │   ├── RecipeForm.jsx
+│   │   │   ├── RecipeGrid.jsx
+│   │   │   ├── RecipeModal.jsx
+│   │   │   ├── SearchForm.jsx
+│   │   │   ├── SortSelect.jsx
+│   │   │   └── StatusMessage.jsx
 │   │   ├── hooks/
 │   │   │   ├── useCreateRecipe.js
 │   │   │   ├── useFetch.js
