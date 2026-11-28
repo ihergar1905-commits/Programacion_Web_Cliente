@@ -38,7 +38,7 @@
 
   --color-oliva-200: #dde5bd;
   --color-oliva-300: #b5c47f;
-  --color-oliva-500: #6b7f3a;
+  --color-oliva-500: #5f7134; /* oscurecido para que el texto blanco encima pase el contraste AA (5,4:1) */
   --color-oliva-700: #46542a;
 
   --color-carbon-400: #9a8f86;
