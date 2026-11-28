@@ -119,6 +119,8 @@ Programacion_Web_Cliente/
 │   ├── vite.config.js
 │   └── README.md
 ├── Mision_5/
+│   ├── capturas/
+│   │   └── m5-360-claro.png, m5-360-oscuro.png, m5-768-claro.png, m5-1280-claro.png, m5-1280-oscuro.png
 │   ├── public/
 │   │   └── favicon.svg
 │   ├── src/
@@ -135,17 +137,8 @@ Programacion_Web_Cliente/
 │   │   │   │   ├── SectionHeading.jsx
 │   │   │   │   ├── ThemeToggle.jsx
 │   │   │   │   └── styles.js
-│   │   │   ├── CategoryFilter.jsx
-│   │   │   ├── MyRecipesList.jsx
-│   │   │   ├── PantryChecklist.jsx
 │   │   │   ├── RecipeApp.jsx
-│   │   │   ├── RecipeCard.jsx
-│   │   │   ├── RecipeForm.jsx
-│   │   │   ├── RecipeGrid.jsx
-│   │   │   ├── RecipeModal.jsx
-│   │   │   ├── SearchForm.jsx
-│   │   │   ├── SortSelect.jsx
-│   │   │   └── StatusMessage.jsx
+│   │   │   └── ... (componentes de la M4 con Tailwind)
 │   │   ├── hooks/
 │   │   │   ├── useCreateRecipe.js
 │   │   │   ├── useFetch.js
