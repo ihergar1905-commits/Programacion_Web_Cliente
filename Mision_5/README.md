@@ -47,7 +47,7 @@ Las clases sin prefijo son para el móvil; los prefijos añaden cambios **desde*
 - **`xl:` (1280 px)**: ventajas en 4 columnas, recetas en 3, formulario y lista de «Mis recetas» lado a lado, buscador y pestañas en la misma fila.
 - `sm:` (640 px) solo se usa para mostrar el botón «Probar» de la barra cuando ya cabe.
 
-Comprobado a 360, 768 y 1280 px sin scroll horizontal.
+Comprobado a 360, 768 y 1280 px sin scroll horizontal (ver capturas).
 
 ## 📐 Flexbox y Grid
 - **Grid** (dos dimensiones, rejillas): hero (`md:grid-cols-2`), mosaico de ingredientes (`grid-cols-3` con la comanda en `col-span-3`), cifras del hero, ventajas, pasos, rejilla de recetas, formulario (con `md:col-span-2` en los campos anchos), lista de «Mis recetas», despensa y cabecera del modal.
@@ -59,13 +59,29 @@ Comprobado a 360, 768 y 1280 px sin scroll horizontal.
 - La primera vez se sigue la preferencia del sistema; luego manda el botón ☀️/🌙, y la elección se guarda con el `useLocalStorage` de la M3 (hook nuevo `useTheme`).
 - Un pequeño script en `index.html` aplica el tema antes de pintar, para que no haya un parpadeo blanco al recargar.
 - **Contraste**: en claro, texto carbón sobre crema; en oscuro, crema sobre carbón casi negro. Los textos secundarios usan opacidades altas (`text-crema-200/80`) y los colores de acento se aclaran en oscuro (`text-tomate-600 dark:text-tomate-300`). Los botones principales mantienen blanco sobre `tomate-600`.
+- **Contraste comprobado** con [axe-core](https://github.com/dequelabs/axe-core) (reglas WCAG 2 AA) en los dos temas y a 360, 768 y 1280 px, con la landing, «Mis recetas», el formulario con errores y el modal abiertos: **0 errores**. La primera pasada encontró un fallo (texto blanco sobre `oliva-500` en la etiqueta «6 / 6» del hero, 4,4:1) y se corrigió oscureciendo ese token en `@theme` (ahora 5,4:1).
 
 ## ★ BONUS: animación de entrada
-`@keyframes entrada` (sube 1,5 rem y aparece) está **dentro de `@theme`** y registrada como `--animate-entrada`, así que Tailwind crea la clase `animate-entrada`. Se usa en el hero, las tarjetas de ventajas (escalonadas con `animation-delay`), las recetas, el modal y las recetas guardadas. Siempre con `motion-safe:`, así que no se anima si el usuario tiene activado «reducir movimiento».
+`@keyframes entrada` (sube 1,5 rem y aparece) está **dentro de `@theme`** y registrada como `--animate-entrada`, así que Tailwind crea la clase `animate-entrada`. Se usa en el hero, las tarjetas de ventajas (escalonadas con la clase arbitraria `motion-safe:[animation-delay:100ms]`, sin `style` en línea), las recetas, el modal y las recetas guardadas. Siempre con `motion-safe:`, así que no se anima si el usuario tiene activado «reducir movimiento».
+
+## 📸 Capturas
+
+| Móvil · 360 px (claro) | Móvil · 360 px (oscuro) |
+|:---:|:---:|
+| ![Landing a 360 px en modo claro](./capturas/m5-360-claro.png) | ![Landing a 360 px en modo oscuro](./capturas/m5-360-oscuro.png) |
+
+| Tablet · 768 px (claro) |
+|:---:|
+| ![Landing a 768 px en modo claro](./capturas/m5-768-claro.png) |
+
+| Escritorio · 1280 px (claro) | Escritorio · 1280 px (oscuro) |
+|:---:|:---:|
+| ![Landing a 1280 px en modo claro](./capturas/m5-1280-claro.png) | ![Landing a 1280 px en modo oscuro](./capturas/m5-1280-oscuro.png) |
 
 ## 📁 Estructura del proyecto
 ```
 Mision_5/
+├── capturas/                   # 🆕 capturas a 360, 768 y 1280 px (claro y oscuro)
 ├── db.json                     # "Base de datos" de json-server (M4)
 ├── index.html                  # 🆕 fuentes, meta description y script del tema
 ├── package.json                # 🆕 tailwindcss + @tailwindcss/vite
@@ -100,14 +116,16 @@ Sin el servidor de datos la landing funciona igual; solo «Mis recetas» muestra
 
 Se ha utilizado **Claude (Anthropic)** como asistente en esta misión.
 
-* **Modo de trabajo:** le pedí a Claude que me explicara primero de qué iba la misión, los conceptos nuevos (configuración CSS-first, `@theme`, mobile-first, flex frente a grid, `dark:`) y cómo se iba a estructurar el código. Después le pedí que hiciera la misión entera **encima del código de la M4**. Claude generó la configuración de Tailwind, el sistema de diseño, las secciones nuevas y pasó los componentes de la M4 a clases de Tailwind sin tocar la lógica.
+* **Modo de trabajo:** le pedí a Claude que me explicara primero de qué iba la misión, los conceptos nuevos (configuración CSS-first, `@theme`, mobile-first, flex frente a grid, `dark:`) y cómo se iba a estructurar el código. Después le pedí que hiciera la misión entera **encima del código de la M4** y, al final, que la revisara y la mejorara para entregarla. Claude generó la configuración de Tailwind, el sistema de diseño, las secciones nuevas y pasó los componentes de la M4 a clases de Tailwind sin tocar la lógica.
 * **Prompts principales (resumidos):**
   1. *«Quiero que primero me introduzcas de qué va, cómo lo vamos a hacer, los conceptos que vamos a ver, cómo se va a estructurar el código y lo nuevo que vamos a hacer.»*
   2. *«Haz la misión 5 encima de la misión 4.»*
+  3. *«Mejórame la misión y hazme el README para poder entregarla ya.»*
 * **Verificación realizada:**
   * Claude ejecutó `npm run lint` (sin errores) y `npm run build`, y revisó capturas de la página a 360, 768 y 1280 px en modo claro y oscuro, comprobando que no hubiera scroll horizontal. Así encontró y corrigió que a 360 px la barra superior se salía de la pantalla (el botón «Probar» ahora solo aparece desde 640 px).
   * También comprobó el formulario con errores y el modal en móvil.
-  * *(Pendiente de completar por mí: mis comprobaciones en el navegador.)*
+  * En una segunda revisión antes de entregar, Claude pasó una auditoría de accesibilidad con axe-core en los dos temas y los tres anchos (ver «Modo oscuro»), corrigió el único fallo de contraste y quitó el último `style` en línea (el retraso escalonado de las ventajas).
+  * Yo lo probé en mi navegador con `npm run dev` y `npm run api`: miré la página con las herramientas de desarrollo a 360, 768 y 1280 px, cambié entre modo claro y oscuro (y recargué para ver que se guarda), busqué recetas, marqué favoritos, abrí el modal y creé una receta en «Mis recetas», primero con errores y después bien.
 
 ---
 
