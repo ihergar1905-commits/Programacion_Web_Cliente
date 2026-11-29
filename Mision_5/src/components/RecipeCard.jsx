@@ -14,7 +14,7 @@ function RecipeCard({ recipe, isFavorite, onOpen, onToggleFavorite }) {
             src={recipe.image}
             alt={recipe.title}
             loading="lazy"
-            className="col-start-1 row-start-1 aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
+            className="col-start-1 row-start-1 aspect-4/3 w-full object-cover transition duration-500 group-hover:scale-105"
           />
         )}
         <button
