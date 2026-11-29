@@ -92,10 +92,14 @@ function RecipeApp() {
       </div>
 
       {isMineView ? (
-        // Formulario + lista: una columna en móvil/tablet y dos en escritorio
-        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <RecipeForm />
-          <MyRecipesList />
+        // Formulario + lista: una columna en móvil/tablet; en escritorio, 5 columnas (2 para el formulario y 3 para la lista)
+        <div className="grid items-start gap-6 xl:grid-cols-5">
+          <div className="xl:col-span-2">
+            <RecipeForm />
+          </div>
+          <div className="xl:col-span-3">
+            <MyRecipesList />
+          </div>
         </div>
       ) : (
         <>
