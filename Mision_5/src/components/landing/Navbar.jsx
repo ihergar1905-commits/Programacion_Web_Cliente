@@ -1,5 +1,4 @@
 import ThemeToggle from '../ui/ThemeToggle.jsx';
-import Button from '../ui/Button.jsx';
 
 const ENLACES = [
   { href: '#ventajas', texto: 'Ventajas' },
@@ -22,7 +21,7 @@ function Navbar() {
           Culinary<span className="text-tomate-600 dark:text-tomate-400">Odyssey</span>
         </a>
 
-        {/* Los enlaces solo caben desde tablet (md). Entre 640 y 768 px se ve el botón "Probar"; en 360 px no cabe y el CTA del hero hace su papel */}
+        {/* Los enlaces solo caben desde tablet (md). En móvil se ocultan y el botón del hero hace de llamada a la acción */}
         <ul className="hidden items-center gap-8 font-medium md:flex">
           {ENLACES.map((enlace) => (
             <li key={enlace.href}>
@@ -36,15 +35,7 @@ function Navbar() {
           ))}
         </ul>
 
-        <div className="flex shrink-0 items-center gap-3">
-          <ThemeToggle />
-          {/* El envoltorio decide si se ve (hidden/sm:block); así no choca con el inline-flex del botón */}
-          <div className="hidden sm:block md:hidden">
-            <Button href="#app" className="px-4 py-2 text-sm">
-              Probar
-            </Button>
-          </div>
-        </div>
+        <ThemeToggle />
       </nav>
     </header>
   );
