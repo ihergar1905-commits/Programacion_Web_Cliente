@@ -8,7 +8,7 @@ Todo el aspecto está hecho con **Tailwind CSS v4**. El `index.css` de la M4 (un
 
 Secciones:
 1. **Barra superior** fija con el logo, enlaces a las secciones y el botón de modo oscuro.
-2. **Portada (hero)**: titular, botones de acción, cifras (la de «Tuyas» es real: el número de recetas guardadas en `json-server`) y un mosaico de ingredientes.
+2. **Portada (hero)**: titular, botones de acción, cifras y un mosaico de ingredientes.
 3. **Ventajas**: cuatro tarjetas con lo que hace la app.
 4. **Cómo funciona**: tres pasos numerados.
 5. **Demo en vivo**: la app de la M4.
@@ -44,8 +44,7 @@ Tokens definidos en `@theme` (cada uno crea sus clases automáticamente):
 Las clases sin prefijo son para el móvil; los prefijos añaden cambios **desde** ese ancho hacia arriba. Uso dos puntos de corte, que coinciden con los tamaños que pide la misión:
 - **Base (360 px)**: todo en una columna, enlaces de la barra ocultos (el botón del hero hace de llamada a la acción).
 - **`md:` (768 px)**: hero en dos columnas, enlaces visibles en la barra, ventajas y recetas en 2 columnas, formulario en 2 columnas.
-- **`xl:` (1280 px)**: ventajas en 4 columnas, recetas en 3, formulario y lista de «Mis recetas» lado a lado, buscador y pestañas en la misma fila.
-- `sm:` (640 px) solo se usa para mostrar el botón «Probar» de la barra cuando ya cabe.
+- **`xl:` (1280 px)**: ventajas en 4 columnas, recetas en 3, formulario y lista de «Mis recetas» lado a lado (`xl:grid-cols-5`: 2 columnas para el formulario y 3 para la lista), buscador y pestañas en la misma fila.
 
 Comprobado a 360, 768 y 1280 px sin scroll horizontal (ver capturas).
 
@@ -57,12 +56,11 @@ Comprobado a 360, 768 y 1280 px sin scroll horizontal (ver capturas).
 ## 🌗 Modo oscuro
 - Variante por **clase** (`@custom-variant dark`): `dark:` se aplica cuando `<html>` tiene `class="dark"`.
 - La primera vez se sigue la preferencia del sistema; luego manda el botón ☀️/🌙, y la elección se guarda con el `useLocalStorage` de la M3 (hook nuevo `useTheme`).
-- Un pequeño script en `index.html` aplica el tema antes de pintar, para que no haya un parpadeo blanco al recargar.
 - **Contraste**: en claro, texto carbón sobre crema; en oscuro, crema sobre carbón casi negro. Los textos secundarios usan opacidades altas (`text-crema-200/80`) y los colores de acento se aclaran en oscuro (`text-tomate-600 dark:text-tomate-300`). Los botones principales mantienen blanco sobre `tomate-600`.
 - **Contraste comprobado** con [axe-core](https://github.com/dequelabs/axe-core) (reglas WCAG 2 AA) en los dos temas y a 360, 768 y 1280 px, con la landing, «Mis recetas», el formulario con errores y el modal abiertos: **0 errores**. La primera pasada encontró un fallo (texto blanco sobre `oliva-500` en la etiqueta «6 / 6» del hero, 4,4:1) y se corrigió oscureciendo ese token en `@theme` (ahora 5,4:1).
 
 ## ★ BONUS: animación de entrada
-`@keyframes entrada` (sube 1,5 rem y aparece) está **dentro de `@theme`** y registrada como `--animate-entrada`, así que Tailwind crea la clase `animate-entrada`. Se usa en el hero, las tarjetas de ventajas (escalonadas con la clase arbitraria `motion-safe:[animation-delay:100ms]`, sin `style` en línea), las recetas, el modal y las recetas guardadas. Siempre con `motion-safe:`, así que no se anima si el usuario tiene activado «reducir movimiento».
+`@keyframes entrada` (sube 1,5 rem y aparece) está **dentro de `@theme`** y registrada como `--animate-entrada`, así que Tailwind crea la clase `animate-entrada`. Se usa en el hero, las tarjetas de ventajas, las recetas, el modal y las recetas guardadas. Siempre con `motion-safe:`, así que no se anima si el usuario tiene activado «reducir movimiento».
 
 ## 📸 Capturas
 
@@ -78,12 +76,27 @@ Comprobado a 360, 768 y 1280 px sin scroll horizontal (ver capturas).
 |:---:|:---:|
 | ![Landing a 1280 px en modo claro](./capturas/m5-1280-claro.png) | ![Landing a 1280 px en modo oscuro](./capturas/m5-1280-oscuro.png) |
 
+## 🗺️ Dónde está cada cosa
+
+| Lo que ves en la página | Archivo |
+|---|---|
+| Colores, fuentes, sombras y animación (los tokens) | `src/index.css` |
+| Barra de arriba y botón ☀️/🌙 | `landing/Navbar.jsx` + `ui/ThemeToggle.jsx` (+ `hooks/useTheme.js`) |
+| Portada con el mosaico | `landing/Hero.jsx` |
+| Las 4 ventajas | `landing/Features.jsx` |
+| Los 3 pasos | `landing/HowItWorks.jsx` |
+| La app de la M4 dentro de la página | `landing/AppDemo.jsx` → `RecipeApp.jsx` |
+| Pie | `landing/Footer.jsx` |
+| Botones y títulos de sección que se repiten | `ui/Button.jsx`, `ui/SectionHeading.jsx`, `ui/styles.js` |
+
+Todas las secciones se colocan en orden en `src/App.jsx`.
+
 ## 📁 Estructura del proyecto
 ```
 Mision_5/
 ├── capturas/                   # 🆕 capturas a 360, 768 y 1280 px (claro y oscuro)
 ├── db.json                     # "Base de datos" de json-server (M4)
-├── index.html                  # 🆕 fuentes, meta description y script del tema
+├── index.html                  # 🆕 fuentes y meta description
 ├── package.json                # 🆕 tailwindcss + @tailwindcss/vite
 ├── vite.config.js              # 🆕 plugin de Tailwind
 └── src/
@@ -121,10 +134,11 @@ Se ha utilizado **Claude (Anthropic)** como asistente en esta misión.
   1. *«Quiero que primero me introduzcas de qué va, cómo lo vamos a hacer, los conceptos que vamos a ver, cómo se va a estructurar el código y lo nuevo que vamos a hacer.»*
   2. *«Haz la misión 5 encima de la misión 4.»*
   3. *«Mejórame la misión y hazme el README para poder entregarla ya.»*
+  4. *«¿Se puede simplificar un poco, hacerlo más fácil de entender?»*
 * **Verificación realizada:**
-  * Claude ejecutó `npm run lint` (sin errores) y `npm run build`, y revisó capturas de la página a 360, 768 y 1280 px en modo claro y oscuro, comprobando que no hubiera scroll horizontal. Así encontró y corrigió que a 360 px la barra superior se salía de la pantalla (el botón «Probar» ahora solo aparece desde 640 px).
+  * Claude ejecutó `npm run lint` (sin errores) y `npm run build`, y revisó capturas de la página a 360, 768 y 1280 px en modo claro y oscuro, comprobando que no hubiera scroll horizontal. Así encontró y corrigió que a 360 px la barra superior se salía de la pantalla (se quitó un botón «Probar» que no cabía).
   * También comprobó el formulario con errores y el modal en móvil.
-  * En una segunda revisión antes de entregar, Claude pasó una auditoría de accesibilidad con axe-core en los dos temas y los tres anchos (ver «Modo oscuro»), corrigió el único fallo de contraste y quitó el último `style` en línea (el retraso escalonado de las ventajas).
+  * En una segunda revisión antes de entregar, Claude pasó una auditoría de accesibilidad con axe-core en los dos temas y los tres anchos (ver «Modo oscuro»), y corrigió el único fallo de contraste. Después, a petición mía, simplificó el código para que fuera más fácil de entender: quitó extras que no pedía la misión (el botón «Probar» de la barra, el script previo del tema en `index.html`, el escalonado de animaciones, el enlace oculto «Saltar a la aplicación», el contador de recetas guardadas del hero que usaba TanStack fuera de la app y todos los valores arbitrarios `[...]`, que ahora son clases normales de Tailwind), y repitió lint, build y la auditoría.
   * Yo lo probé en mi navegador con `npm run dev` y `npm run api`: miré la página con las herramientas de desarrollo a 360, 768 y 1280 px, cambié entre modo claro y oscuro (y recargué para ver que se guarda), busqué recetas, marqué favoritos, abrí el modal y creé una receta en «Mis recetas», primero con errores y después bien.
 
 ---
@@ -133,7 +147,7 @@ Se ha utilizado **Claude (Anthropic)** como asistente en esta misión.
 
 1. **El modo oscuro va por clase (`@custom-variant dark`) y no por la preferencia del sistema**
    * **Decisión tomada:** `dark:` depende de la clase `dark` en `<html>`, que pone un botón y se guarda en `localStorage`. Si el usuario no ha elegido nunca, se usa la preferencia del sistema como valor inicial.
-   * **Alternativa descartada:** dejar el `dark:` por defecto de Tailwind, que solo sigue a `prefers-color-scheme`. Es cero código, pero el usuario no podría cambiar de tema dentro de la página. La contrapartida de mi opción es un poco más de código (hook `useTheme` y el script de `index.html` para evitar el parpadeo al recargar).
+   * **Alternativa descartada:** dejar el `dark:` por defecto de Tailwind, que solo sigue a `prefers-color-scheme`. Es cero código, pero el usuario no podría cambiar de tema dentro de la página. La contrapartida de mi opción es un poco más de código (el hook `useTheme`). Al recargar en modo oscuro puede verse un instante el tema claro hasta que React arranca; lo acepté para que el código fuera más sencillo.
 
 2. **El favorito encima de la foto se coloca con grid, no con `position: absolute`**
    * **Decisión tomada:** la cabecera de cada tarjeta es un grid de una sola celda donde la imagen y el botón ocupan la misma posición (`col-start-1 row-start-1`), y el botón se alinea arriba a la derecha con `place-self-start justify-self-end`.
