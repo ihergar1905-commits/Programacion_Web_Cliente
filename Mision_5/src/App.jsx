@@ -10,12 +10,6 @@ import Footer from './components/landing/Footer.jsx';
 function App() {
   return (
     <>
-      <a
-        href="#app"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-boton focus:bg-azafran-300 focus:px-4 focus:py-2 focus:text-carbon-900"
-      >
-        Saltar a la aplicación
-      </a>
       <Navbar />
       <main>
         <Hero />
