@@ -1,5 +1,4 @@
 import Button from '../ui/Button.jsx';
-import { useMyRecipes } from '../../hooks/useMyRecipes.js'; // el mismo cajón de TanStack que usa la app (M4)
 
 // Fichas del mosaico: emoji + nombre + color de fondo (tokens de la paleta)
 const MOSAICO = [
@@ -11,10 +10,14 @@ const MOSAICO = [
   { emoji: '🧅', nombre: 'Cebolla', fondo: 'bg-tomate-300' },
 ];
 
-function Hero() {
-  const misRecetas = useMyRecipes();
-  const guardadas = misRecetas.isSuccess ? misRecetas.data.recetas.length : '—'; // dato real de json-server
+// Cifras de debajo de los botones. Para no repetir el mismo <div> tres veces
+const CIFRAS = [
+  { titulo: 'Recetas', valor: '300+' },
+  { titulo: 'Cocinas', valor: '25' },
+  { titulo: 'Vistas', valor: '3' },
+];
 
+function Hero() {
   return (
     <section id="inicio" aria-labelledby="hero-title" className="mx-auto max-w-6xl px-4 pt-10 pb-16 md:px-8 md:pt-16 xl:pt-24">
       {/* Grid: en móvil una columna (texto y luego mosaico); desde 768px, dos columnas */}
@@ -24,11 +27,9 @@ function Hero() {
             <span aria-hidden="true">✨</span> Recetario + buscador mundial
           </p>
 
-          <h1 id="hero-title" className="font-display text-4xl leading-[1.05] font-black text-balance md:text-5xl xl:text-7xl">
+          <h1 id="hero-title" className="font-display text-4xl leading-none font-black text-balance md:text-5xl xl:text-7xl">
             Cocina lo que{' '}
-            <span className="bg-[linear-gradient(transparent_62%,var(--color-azafran-300)_62%)] px-1 dark:bg-[linear-gradient(transparent_62%,var(--color-tomate-700)_62%)]">
-              ya tienes
-            </span>{' '}
+            <span className="rounded-lg bg-azafran-300 px-2 text-carbon-900">ya tienes</span>{' '}
             en la nevera.
           </h1>
 
@@ -47,23 +48,17 @@ function Hero() {
 
           {/* Grid de 3 columnas iguales para las cifras */}
           <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t-2 border-dashed border-carbon-900/20 pt-6 dark:border-crema-200/20">
-            <div>
-              <dt className="text-xs font-medium text-carbon-500 uppercase dark:text-carbon-400">Recetas</dt>
-              <dd className="font-display text-3xl font-bold">300+</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-medium text-carbon-500 uppercase dark:text-carbon-400">Cocinas</dt>
-              <dd className="font-display text-3xl font-bold">25</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-medium text-carbon-500 uppercase dark:text-carbon-400">Tuyas</dt>
-              <dd className="font-display text-3xl font-bold text-tomate-600 dark:text-tomate-400">{guardadas}</dd>
-            </div>
+            {CIFRAS.map((cifra) => (
+              <div key={cifra.titulo}>
+                <dt className="text-xs font-medium text-carbon-500 uppercase dark:text-carbon-400">{cifra.titulo}</dt>
+                <dd className="font-display text-3xl font-bold">{cifra.valor}</dd>
+              </div>
+            ))}
           </dl>
         </div>
 
         {/* Mosaico de ingredientes: grid 3x3 con una "comanda" que ocupa 3 columnas */}
-        <div className="grid grid-cols-3 gap-3 motion-safe:animate-entrada motion-safe:[animation-delay:150ms] md:gap-4">
+        <div className="grid grid-cols-3 gap-3 motion-safe:animate-entrada md:gap-4">
           {MOSAICO.map((ficha) => (
             <figure
               key={ficha.nombre}
