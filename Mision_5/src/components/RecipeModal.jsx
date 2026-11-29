@@ -25,7 +25,7 @@ function RecipeModal({ recipe, isFavorite, onClose, onToggleFavorite }) {
         aria-modal="true"
         aria-labelledby="modal-title"
         onClick={(event) => event.stopPropagation()}
-        className="flex max-h-[90dvh] w-full max-w-3xl flex-col gap-6 overflow-y-auto rounded-tarjeta border-2 border-carbon-900 bg-crema-50 p-5 shadow-sello motion-safe:animate-entrada md:p-8 dark:border-crema-200/30 dark:bg-carbon-900 dark:shadow-none"
+        className="flex max-h-full w-full max-w-3xl flex-col gap-6 overflow-y-auto rounded-tarjeta border-2 border-carbon-900 bg-crema-50 p-5 shadow-sello motion-safe:animate-entrada md:p-8 dark:border-crema-200/30 dark:bg-carbon-900 dark:shadow-none"
       >
         <button
           type="button"
@@ -37,11 +37,11 @@ function RecipeModal({ recipe, isFavorite, onClose, onToggleFavorite }) {
         </button>
 
         {/* Columna en móvil; desde tablet, foto a la izquierda y datos a la derecha */}
-        <header className="grid gap-5 md:grid-cols-[14rem_1fr] md:items-center">
+        <header className="grid gap-5 md:grid-cols-3 md:items-center">
           {recipe.image && (
             <img src={recipe.image} alt={recipe.title} className="aspect-square w-full rounded-2xl border-2 border-carbon-900 object-cover" />
           )}
-          <div className="flex flex-col items-start gap-3">
+          <div className="flex flex-col items-start gap-3 md:col-span-2">
             <h2 id="modal-title" className="font-display text-3xl leading-tight font-black">
               {recipe.title}
             </h2>
