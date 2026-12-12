@@ -100,6 +100,14 @@ Mision_6/
 
 ---
 
+## 🚀 Despliegue
+* La web está publicada en **Vercel**: https://mision-6-boss-final.vercel.app/
+* Es un proyecto de Vercel propio conectado a este repositorio, con **Root Directory = `Mision_6`** (el repo tiene todas las misiones y Vercel solo tiene que construir esta).
+* Cada `git push` a `main` vuelve a desplegar la web sola.
+* En Vercel la parte de servidor funciona igual que en local (Server Components y la API). Lo único distinto: «Mis recetas» se guarda en memoria, así que las recetas se pierden cuando Vercel apaga el servidor por estar sin uso.
+
+---
+
 ## 🤖 Uso de IA
 Esta misión la he hecho en **modo agente**: el código lo ha escrito **Claude (Anthropic)** en mi carpeta del proyecto y yo he dado las instrucciones, lo he revisado, lo he probado en mi portátil y me lo he estudiado archivo a archivo. El detalle completo, fase a fase, está en [`REGISTRO_SUPERVISION.md`](./REGISTRO_SUPERVISION.md).
 
