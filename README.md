@@ -26,6 +26,12 @@ Bienvenido/a al repositorio oficial de entregas para la asignatura de Desarrollo
 * **Descripción:** Landing page de la Culinary Odyssey maquetada con Tailwind CSS v4, construida encima de la Misión 4 (la app completa aparece como demo en vivo). Configuración CSS-first (`@import "tailwindcss"` + `@theme`, sin `tailwind.config.js`) con un sistema de diseño propio (paleta tomate/azafrán/oliva/crema/carbón, tipografías, radios y sombras como tokens), diseño mobile-first probado a 360, 768 y 1280 px, Flexbox y Grid sin hacks de posicionamiento y modo oscuro por clase con botón y preferencia guardada. Bonus: animación de entrada con `@keyframes` registrada en `@theme` (`animate-entrada`), con el README incluido.
 * **Ubicación en el repo:** [`/Mision_5`](./Mision_5)
 
+
+### 🏆 [Misión 6: Boss Final (Culinary Odyssey en Next.js)](./Mision_6)
+* **Descripción:** La Culinary Odyssey rehecha con Next.js 16 (App Router) y TypeScript. Rutas por carpetas con layout raíz y layout anidado en `/recetas`, ruta dinámica `/recetas/[id]` y estados `loading.tsx`, `error.tsx` (con `retry()`) y `not-found.tsx`. Server Components por defecto (los datos de TheMealDB se piden en el servidor) y `'use client'` solo en las islas interactivas (tema, Modo despensa, formulario y lista). API propia con Route Handlers (`/api/mis-recetas` GET/POST y `/api/mis-recetas/[id]` GET/DELETE) que valida con Zod en el servidor (400 si los datos están mal) y guarda en memoria. Página «Mis recetas» con React Hook Form + Zod + TanStack Query contra esa API. Extra: 15 tests con Vitest y React Testing Library, y despliegue en Vercel. Incluye README (con Uso de IA y Autopsia) y registro de supervisión del agente.
+* **Ubicación en el repo:** [`/Mision_6`](./Mision_6)
+* **Web desplegada:** [mision-6-boss-final.vercel.app](https://mision-6-boss-final.vercel.app/)
+
 ---
 
 ## 🛠️ Estructura del Repositorio
@@ -162,6 +168,59 @@ Programacion_Web_Cliente/
 │   ├── package-lock.json
 │   ├── package.json
 │   ├── vite.config.js
+│   └── README.md
+├── Mision_6/
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── api/mis-recetas/
+│   │   │   │   ├── [id]/route.ts
+│   │   │   │   ├── route.ts
+│   │   │   │   └── route.test.ts
+│   │   │   ├── mis-recetas/page.tsx
+│   │   │   ├── recetas/
+│   │   │   │   ├── [id]/
+│   │   │   │   │   ├── not-found.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── error.tsx
+│   │   │   │   ├── layout.tsx
+│   │   │   │   ├── loading.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── error.tsx
+│   │   │   ├── favicon.ico
+│   │   │   ├── globals.css
+│   │   │   ├── layout.tsx
+│   │   │   ├── not-found.tsx
+│   │   │   └── page.tsx
+│   │   ├── components/
+│   │   │   ├── BotonEnlace.tsx
+│   │   │   ├── Footer.tsx
+│   │   │   ├── MyRecipesList.tsx
+│   │   │   ├── Navbar.tsx
+│   │   │   ├── PantryChecklist.tsx
+│   │   │   ├── PantryChecklist.test.tsx
+│   │   │   ├── Proveedores.tsx
+│   │   │   ├── RecipeCard.tsx
+│   │   │   ├── RecipeForm.tsx
+│   │   │   └── ThemeToggle.tsx
+│   │   └── lib/
+│   │       ├── almacen.ts
+│   │       ├── logic.ts
+│   │       ├── logic.test.ts
+│   │       ├── mealdb.ts
+│   │       ├── misRecetasApi.ts
+│   │       ├── recetaSchema.ts
+│   │       ├── recetaSchema.test.ts
+│   │       └── tipos.ts
+│   ├── .gitignore
+│   ├── AGENTS.md
+│   ├── eslint.config.mjs
+│   ├── next.config.ts
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── REGISTRO_SUPERVISION.md
+│   ├── tsconfig.json
+│   ├── vitest.config.mts
+│   ├── vitest.setup.ts
 │   └── README.md
 ├── mi-app/
 ├── app.js
