@@ -1,6 +1,6 @@
 # Registro de supervisión del agente (M6 · Boss Final)
 
-Modo: **agente de código** (Claude Code). Yo (Iván) doy las instrucciones, reviso lo que escribe y lo pruebo en mi portátil.
+Modo: **agente de código** (Claude Code). Yo doy las instrucciones, reviso lo que escribe y lo pruebo en mi portátil.
 Aquí apunto, por fase: qué le pedí, qué hizo, dónde se equivocó y cómo lo detecté.
 
 ## Fase 1 · Crear el proyecto (09/12/2026)
@@ -30,3 +30,10 @@ Aquí apunto, por fase: qué le pedí, qué hizo, dónde se equivocó y cómo lo
 - **Fallo detectado al instalar:** `npm` no dejaba instalar Vitest 5 porque el proyecto traía `@types/node@20` y Vitest pide la 22 o superior. **Solución:** subir `@types/node` a la 24.
 - **Detalle de los tests de componentes:** sin `globals: true`, React Testing Library no limpia la pantalla entre tests solo; se añadió `cleanup()` en `vitest.setup.ts`.
 - **README** nuevo (rutas, servidor/cliente, API con códigos, tests, uso de IA y autopsia). **Limpieza:** se quitaron de `public/` los 5 SVG de la plantilla, que no se usaban.
+
+## Fase 5 · Revisión, estudio y despliegue (12/12/2026)
+- **Supervisión:** ejecuté `npm install`, `npm test` (15 passed) y `npm run dev`, y probé /mis-recetas (guardar, error de nombre vacío, borrar).
+- **Duda que me surgió al probar:** tras crear y borrar una receta, `/api/mis-recetas/2` daba 404 y la nueva era la 3. No es un fallo: el contador de ids solo sube (como un autoincremento), para que un id nunca apunte a dos recetas.
+- **Estudio:** revisé uno a uno los archivos 20-29 y los 4 tests, cada uno explicado en el documento de estudio.
+- **Fallo de Claude en el documento:** un dibujo nuevo reutilizó un id ya usado (`fMapa`) y no se veía; lo vi al revisarlo y le pedí que lo arreglara con un id propio.
+- **GitHub y Vercel:** hice los commits 193fa4c y 11ec54c y creé un proyecto nuevo en Vercel con Root Directory `Mision_6` → https://mision-6-boss-final.vercel.app/ (no toqué el proyecto antiguo del mismo repo).
