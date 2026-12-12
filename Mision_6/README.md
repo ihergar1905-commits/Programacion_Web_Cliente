@@ -6,7 +6,7 @@ La **Culinary Odyssey**, la app de recetas que vengo construyendo desde la M2, r
 
 Lo nuevo respecto a la M5: las páginas se preparan **en el servidor** (llegan al navegador con los datos ya puestos), cada receta tiene su **propia URL**, y «Mis recetas» ya no necesita json-server: la API está dentro del mismo proyecto.
 
-**Vercel:** _(pendiente: aquí irá la URL del despliegue)_
+**Vercel:** https://mision-6-boss-final.vercel.app/
 
 ## 🧰 Tecnología
 - **Next.js 16.5** (App Router, Turbopack) · **React 19** · **TypeScript**
