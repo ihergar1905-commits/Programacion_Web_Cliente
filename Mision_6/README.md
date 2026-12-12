@@ -117,12 +117,14 @@ Esta misión la he hecho en **modo agente**: el código lo ha escrito **Claude (
   3. *Pasar la Culinary Odyssey de la M5 a Next: layout raíz, portada, `/recetas` con layout anidado, `/recetas/[id]` y los estados de carga, error y «no existe», pidiendo los datos en el servidor.*
   4. *Hacer una API propia para «Mis recetas» y la página con el formulario de la M4.*
   5. *Tests con Vitest y este README.*
+  6. *Revisarlo y explicármelo archivo a archivo (con un documento de estudio) y después subirlo a GitHub y desplegarlo en Vercel.*
 * **Dónde se equivocó el agente y cómo lo detecté:**
   * El comando para crear el proyecto no llevaba `--no-cache-components` y Next lo dejó activado (con eso el build falla). Lo vi en la salida de la terminal («Using defaults … --cache-components») y se quitaron esas líneas de `next.config.ts`.
   * Al arrancar, Next avisaba de que había dos `package-lock.json` y cogía mal la carpeta raíz; se arregló con `turbopack.root`.
   * En la M4 los minutos usaban `z.coerce.number()`; con TypeScript el tipo del formulario no cuadraba, así que se cambió a `valueAsNumber` en el input.
   * La lista de «Mis recetas» se vaciaba cada vez que Next recargaba el código al guardar un archivo; se guardó en `globalThis`.
-* **Comprobaciones:** antes de escribir `error.tsx` y los `route.ts`, el agente leyó la documentación que trae Next 16.5 en `node_modules/next/dist/docs` (en esta versión el botón de reintentar usa `retry()`, no `reset()`, y `params` es una promesa también en los Route Handlers). Pasó `tsc`, `eslint` y los tests sin errores, y probó la API con peticiones reales (200, 201, 400, 204, 404). Yo probé la web en mi navegador: portada, búsqueda, categorías, una receta, una receta que no existe (`/recetas/1`), el modo oscuro y crear y borrar recetas en «Mi recetario».
+  * Al probar, creé una receta, la borré y la siguiente salió con el id 3 en vez del 2. Pensé que era un fallo, pero no: el contador de ids solo sube, para que un id nunca apunte a dos recetas distintas. Lo dejé así a propósito.
+* **Comprobaciones:** antes de escribir `error.tsx` y los `route.ts`, el agente leyó la documentación que trae Next 16.5 en `node_modules/next/dist/docs` (en esta versión el botón de reintentar usa `retry()`, no `reset()`, y `params` es una promesa también en los Route Handlers). Pasó `tsc`, `eslint` y los tests sin errores, y probó la API con peticiones reales (200, 201, 400, 204, 404). En mi portátil ejecuté `npm install` y `npm test` (15 passed). Yo probé la web en mi navegador, en local y en Vercel: portada, búsqueda, categorías, una receta, una receta que no existe (`/recetas/1`), el modo oscuro y crear y borrar recetas en «Mi recetario».
 
 ---
 
